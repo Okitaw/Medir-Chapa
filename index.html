@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Otimizador de Corte de Chapas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="app-label">Marcenaria e corte a laser</p>
+      <h1>Otimizador de Corte de Chapas</h1>
+    </div>
+    <div class="top-actions">
+      <button id="exampleBtn" class="button secondary" type="button">Exemplo inicial</button>
+      <button id="clearBtn" class="button ghost" type="button">Limpar</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <aside class="control-panel" aria-label="Dados do corte">
+      <section class="panel-section">
+        <div class="section-title">
+          <h2>Chapa</h2>
+          <span>medidas em mm</span>
+        </div>
+
+        <div class="input-grid">
+          <label>
+            Largura
+            <input id="sheetWidth" type="number" min="1" step="1" placeholder="2750">
+          </label>
+          <label>
+            Altura
+            <input id="sheetHeight" type="number" min="1" step="1" placeholder="1850">
+          </label>
+          <label>
+            Espessura
+            <input id="materialThickness" type="number" min="0" step="0.1" placeholder="opcional">
+          </label>
+          <label>
+            Margem externa
+            <input id="margin" type="number" min="0" step="0.1" placeholder="10">
+          </label>
+          <label>
+            Kerf do corte
+            <input id="kerf" type="number" min="0" step="0.1" placeholder="3">
+          </label>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <div class="section-title">
+          <h2>Peças</h2>
+          <button id="addPieceBtn" class="button small" type="button">Adicionar peça</button>
+        </div>
+
+        <div class="pieces-table-wrap">
+          <table class="pieces-table">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>L</th>
+                <th>A</th>
+                <th>Qtd</th>
+                <th>Gira</th>
+                <th>Trava</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="piecesBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel-section action-section">
+        <button id="generateBtn" class="button primary" type="button">Gerar corte</button>
+        <button id="exportSvgBtn" class="button secondary" type="button" disabled>Exportar SVG</button>
+        <button id="exportTxtBtn" class="button secondary" type="button" disabled>Exportar TXT</button>
+      </section>
+
+      <p id="message" class="message" role="status"></p>
+    </aside>
+
+    <section class="preview-panel" aria-label="Prévia da chapa">
+      <div class="preview-header">
+        <div>
+          <h2>Prévia da chapa</h2>
+          <p>O desenho usa coordenadas reais em milímetros e escala automaticamente na tela.</p>
+        </div>
+        <div id="scaleInfo" class="scale-info">Aguardando corte</div>
+      </div>
+
+      <div id="svgPreview" class="svg-preview">
+        <div class="empty-state">
+          Preencha os dados ou carregue o exemplo inicial para gerar a distribuição.
+        </div>
+      </div>
+    </section>
+
+    <section class="report-panel" aria-label="Relatório">
+      <div class="section-title">
+        <h2>Relatório</h2>
+        <span id="reportStamp">sem cálculo</span>
+      </div>
+      <div id="reportCards" class="report-cards"></div>
+      <div class="report-lists">
+        <div>
+          <h3>Peças posicionadas</h3>
+          <ul id="placedList"></ul>
+        </div>
+        <div>
+          <h3>Fora da chapa</h3>
+          <ul id="unplacedList"></ul>
+        </div>
+        <div>
+          <h3>Sobras retangulares aproveitáveis</h3>
+          <ul id="scrapsList"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
